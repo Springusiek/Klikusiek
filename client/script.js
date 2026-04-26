@@ -1,4 +1,4 @@
-const API = 'http://localhost:3000/api';
+const API = 'https://klikusiek-production.up.railway.app/api';
 
 const UPGRADES = [
   { id: 1, name: '×2 Mnożnik',  desc: 'Podwaja każde kliknięcie',       multiplier: 2,  cost: 100    },
