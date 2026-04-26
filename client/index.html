@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Klikusiek v2.0</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- EKRAN LOGOWANIA -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-card">
+      <div class="cat-big">🐱</div>
+      <h1 class="game-title">Klikusiek</h1>
+      <p class="game-subtitle">v2.0 · Made by Springusiek</p>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Zaloguj się</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Zarejestruj</button>
+      </div>
+
+      <div id="form-login" class="auth-form">
+        <input type="text" id="login-username" placeholder="Nazwa gracza" maxlength="20"/>
+        <input type="password" id="login-password" placeholder="Hasło"/>
+        <button class="btn-main" onclick="login()">Wchodzę!</button>
+        <p class="auth-error" id="login-error"></p>
+      </div>
+
+      <div id="form-register" class="auth-form hidden">
+        <input type="text" id="reg-username" placeholder="Nazwa gracza" maxlength="20"/>
+        <input type="password" id="reg-password" placeholder="Hasło"/>
+        <input type="password" id="reg-password2" placeholder="Powtórz hasło"/>
+        <button class="btn-main" onclick="register()">Zakładam konto!</button>
+        <p class="auth-error" id="reg-error"></p>
+      </div>
+
+      <div class="divider">lub</div>
+      <button class="btn-guest" onclick="playAsGuest()">🎭 Graj jako gość</button>
+    </div>
+  </div>
+
+  <!-- EKRAN GRY -->
+  <div id="game-screen" class="screen">
+    <header class="game-header">
+      <div class="header-left">
+        <span class="player-badge" id="player-badge">👤 Gość</span>
+      </div>
+      <div class="header-center">
+        <span class="game-title-small">Klikusiek</span>
+      </div>
+      <div class="header-right">
+        <button class="btn-logout" onclick="logout()">Wyjdź</button>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <div class="left-panel">
+        <div class="stats-box">
+          <div class="stat">
+            <span class="stat-label">Kliknięcia</span>
+            <span class="stat-value" id="clicks-display">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Mnożnik</span>
+            <span class="stat-value multiplier-value" id="multiplier-display">×1</span>
+          </div>
+        </div>
+
+        <div class="click-area">
+          <button class="click-btn" id="click-btn" onclick="handleClick()">
+            <span class="click-icon">👆</span>
+            <span class="click-label">KLIK!</span>
+          </button>
+          <div class="click-particles" id="particles"></div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="cat-guide">
+          <div class="cat-avatar">🐱</div>
+          <div class="cat-bubble" id="cat-bubble">
+            Hej! Klikaj przycisk KLIK! żeby zdobywać punkty!
+          </div>
+        </div>
+
+        <div class="shop">
+          <h2 class="shop-title">🛒 Sklep ulepszeń</h2>
+          <div class="shop-items" id="shop-items"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
